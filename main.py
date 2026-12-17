@@ -95,7 +95,9 @@ def draw(path):
     for i,(x,y,w,col) in enumerate([
         (610,150,300,(60,90,110)),(610,182,340,(230,110,90)),(610,214,240,(60,90,110)),
         (610,246,330,(90,140,220)),(610,278,200,(60,90,110)),(610,310,280,(230,170,60))]):
-        # gibberish: broken letter-like ticks
+        # gibberish: broken letter-like ticks; segment widths come from
+        # position arithmetic only, so the screen text stays identical
+        # on every run (no random source anywhere in the drawing).
         xx=x
         while xx<x+w:
             seg=14+((xx*7+i*13)%22)
